@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded',()=>{
                '<button data-n>הבא ←</button>'+
                '<span class="jump"><input type="number" min="1" data-go placeholder="עמוד">'+
                '<button data-jump>דלג</button></span>'+
+               '<select data-toc aria-label="תוכן העניינים"><option value="">תוכן העניינים</option></select>'+
                '<button data-play>▶ הרצה</button><button data-f>מסך מלא</button>';
   document.body.appendChild(ui);
   const hint=document.createElement('div'); hint.className='rd-hint';
@@ -200,6 +201,19 @@ document.addEventListener('DOMContentLoaded',()=>{
     render(); inp.blur();
   }
   ui.querySelector('[data-jump]').onclick=jump;
+
+  // ---- תוכן העניינים: העמוד הראשון של כל פרק ----
+  const tocSel=ui.querySelector('[data-toc]'), seen=new Set();
+  PG.forEach((sh,i)=>{
+    const k=sh.querySelector('.knum'), t=sh.querySelector('h1');
+    if(!k||!t) return;
+    const key=k.textContent.trim(); if(seen.has(key)) return; seen.add(key);
+    const o=document.createElement('option'); o.value=i;
+    o.textContent=key.replace(/^חלק ב׳ · /,'')+' · '+t.textContent.trim()+'  ('+folio(i)+')';
+    tocSel.appendChild(o);
+  });
+  tocSel.addEventListener('change',()=>{ const v=parseInt(tocSel.value,10); if(Number.isFinite(v)){ stopPlay(); cur=norm(v); render(); } tocSel.value=''; tocSel.blur(); });
+  tocSel.addEventListener('keydown',e=>e.stopPropagation());
   inp.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') jump(); });
 
   // ---- הרצה אוטומטית ----

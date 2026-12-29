@@ -52,6 +52,9 @@ body.rd{min-height:100vh;margin:0;padding:0;display:grid;place-items:center;over
  backdrop-filter:blur(6px)}
 .rd-ui button:hover:not(:disabled){background:rgba(255,255,255,.14)}
 .rd-ui button:disabled{opacity:.3;cursor:default}
+.rd-ui select{background:rgba(255,255,255,.07);color:#e6e9f0;border:1px solid rgba(255,255,255,.16);
+ border-radius:9px;padding:8px 12px;font-size:13.5px;font-family:inherit;cursor:pointer;max-width:230px}
+.rd-ui select option{background:#1c2028;color:#e6e9f0}
 .rd-ui .jump{display:flex;gap:6px;align-items:center}
 .rd-ui input[type=number]{width:76px;background:rgba(255,255,255,.06);color:#e6e9f0;
  border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 10px;font-size:13.5px;
